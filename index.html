@@ -1770,7 +1770,7 @@
       }
     }
 
-    async function onToken(token) {
+        async function onToken(token) {
       if (tsBusy) return;
       tsBusy = true;
 
@@ -1799,12 +1799,15 @@
           captchaDownload.href = data.url;
           captchaDownload.hidden = false;
           captchaCancel.textContent = 'Закрыть';
-          setStatus('Готово! Нажмите «Скачать».', 'is-ok');
-          captchaDownload.focus();
-        } else {
-          setStatus('Сервер отклонил проверку. Попробуйте ещё раз.', 'is-error');
-          resetTurnstile();
+          setStatus('Готово! Переходим к скачиванию…', 'is-ok');
+
+          /* переход в текущей вкладке — не блокируется попап-фильтром */
+          window.location.assign(data.url);
+          return;
         }
+
+        setStatus('Сервер отклонил проверку. Попробуйте ещё раз.', 'is-error');
+        resetTurnstile();
       } catch (err) {
         if (myId !== reqId) return;
         if (err && err.name === 'AbortError') {
