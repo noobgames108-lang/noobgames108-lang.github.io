@@ -1595,9 +1595,11 @@
     'use strict';
 
     /* ============================================================
-       ⚙️ НАСТРОЙКИ — ЗАПОЛНИ ПОСЛЕ ШАГОВ 2 И 3 ИНСТРУКЦИИ
+       ⚙️ НАСТРОЙКИ
+       ВНИМАНИЕ: сюда ставится ТОЛЬКО Site Key (публичный).
+       Secret Key здесь быть НЕ должен — он живёт только в Worker.
     ============================================================ */
-    const TURNSTILE_SITEKEY = '0x4AAAAAAGcuCxbVoRXQMa8XQMDaBKhqbjA';
+    const TURNSTILE_SITEKEY = '0x4AAAAAAGcuCxlcYxtvOaEi';
     const WORKER_URL = 'https://noobgames-download.noobgames108.workers.dev/';
 
     /* ---------- Утилиты для открытия/закрытия модалок ---------- */
@@ -1755,7 +1757,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token: token, version: pendingDownloadKey })
+          body: JSON.stringify({ action: 'turnstile', token: token, version: pendingDownloadKey })
         });
         const data = await res.json().catch(function () { return {}; });
         if (res.ok && data.url) {
