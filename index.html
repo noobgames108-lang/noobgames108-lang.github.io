@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="NoobGamesPlatform — новый удобный и быстрый способ скачивания ПО от студии NoobGames.">
   <title>NoobGamesPlatform — Floor666 v1.2.1</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style>
     :root {
       --glass-bg: rgba(255, 255, 255, 0.04);
@@ -218,29 +219,6 @@
       opacity: 0.7;
     }
 
-    /* ===== РАДУЖНАЯ ОБВОДКА СВЕРХУ ДЛЯ v1.2.1 ===== */
-    .floor-card--rainbow::before {
-      height: 4px;
-      background: linear-gradient(
-        90deg,
-        #ff2d95 0%,
-        #ff8a00 20%,
-        #ffd400 40%,
-        #00d4ff 60%,
-        #6a5cff 80%,
-        #ff2d95 100%
-      );
-      background-size: 200% 100%;
-      animation: rainbowSlide 4s linear infinite;
-      opacity: 1;
-      box-shadow: 0 0 14px rgba(255, 120, 200, 0.55), 0 0 28px rgba(106, 92, 255, 0.35);
-    }
-
-    @keyframes rainbowSlide {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
     .floor-header {
       display: flex;
       align-items: flex-start;
@@ -273,16 +251,6 @@
       font-weight: 800;
       letter-spacing: 0.5px;
       white-space: nowrap;
-    }
-
-    .floor-version--rainbow {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid transparent;
-      background-image:
-        linear-gradient(rgba(20, 20, 28, 0.95), rgba(20, 20, 28, 0.95)) padding-box,
-        linear-gradient(90deg, #ff2d95, #ff8a00, #ffd400, #00d4ff, #6a5cff) border-box;
-      color: #ffffff;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
     }
 
     .floor-tagline {
@@ -357,7 +325,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Активная кнопка "Скачать" / "Установить" */
+    /* Активная кнопка "Установить" */
     .btn-install {
       display: inline-flex;
       align-items: center;
@@ -407,63 +375,6 @@
     .btn-install:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
     .btn-install svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* ===== ЗАБЛОКИРОВАННАЯ КНОПКА (скоро релиз) ===== */
-    .btn-locked {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(234, 234, 236, 0.5);
-      padding: 20px 64px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      cursor: not-allowed;
-      font-family: inherit;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      user-select: none;
-    }
-
-    .btn-locked svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .release-soon-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: rgba(255, 212, 0, 0.85);
-      letter-spacing: 0.3px;
-    }
-
-    .release-soon-note svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      animation: clockSpin 3s linear infinite;
-      transform-origin: 50% 50%;
-    }
-
-    @keyframes clockSpin {
-      to { transform: rotate(360deg); }
-    }
 
     /* ===== ИСТОРИЯ СТУДИИ ===== */
     .history-card {
@@ -921,25 +832,6 @@
       font-weight: 500;
     }
 
-    /* Красный вариант предупреждения */
-    .alert-warning-red {
-      background: rgba(255, 60, 60, 0.1);
-      border: 1px solid rgba(255, 70, 70, 0.45);
-    }
-
-    .alert-warning-red svg {
-      stroke: #ff5b5b;
-    }
-
-    .alert-warning-red p {
-      color: #ffd9d9;
-    }
-
-    .alert-warning-red strong {
-      color: #ff8a8a;
-      font-weight: 700;
-    }
-
     .alert-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1092,7 +984,7 @@
       text-align: left;
     }
 
-    /* ===== ОКНО ПРОВЕРКИ НА РОБОТА ===== */
+    /* ===== ОКНО ПРОВЕРКИ (Turnstile) ===== */
     .captcha-box {
       max-width: 460px;
     }
@@ -1112,71 +1004,11 @@
       line-height: 1.5;
     }
 
-    .captcha-task {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 14px;
-      padding: 10px 14px;
-      background: rgba(255, 212, 0, 0.08);
-      border: 1px solid rgba(255, 212, 0, 0.28);
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .captcha-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .captcha-tile {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      cursor: pointer;
-      overflow: hidden;
-      padding: 0;
-      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.2s var(--ease);
-    }
-
-    .captcha-tile svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      pointer-events: none;
-    }
-
-    .captcha-tile:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .captcha-tile.is-selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(255, 212, 0, 0.45), 0 8px 24px rgba(255, 212, 0, 0.2);
-      transform: scale(0.96);
-    }
-
-    .captcha-tile.is-selected::after {
-      content: "✓";
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 22px;
-      height: 22px;
+    .turnstile-box {
       display: flex;
-      align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #0a0a0a;
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      margin: 4px 0 10px;
+      min-height: 65px;
     }
 
     .captcha-status {
@@ -1189,13 +1021,6 @@
 
     .captcha-status.is-error { color: #ff6b6b; }
     .captcha-status.is-ok { color: #4ade80; }
-
-    .captcha-timer {
-      font-size: 0.8rem;
-      color: var(--text-faint);
-      margin-bottom: 4px;
-      text-align: center;
-    }
 
     .captcha-verify-btn {
       flex: 1;
@@ -1215,12 +1040,6 @@
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), opacity 0.2s var(--ease);
     }
 
-    .captcha-verify-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
     .captcha-verify-btn:not(:disabled):hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 32px rgba(255, 212, 0, 0.45);
@@ -1231,28 +1050,15 @@
       outline-offset: 3px;
     }
 
-    .captcha-refresh {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text);
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+    /* Кнопка-ссылка "Скачать" после успешной проверки */
+    .captcha-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
     }
 
-    .captcha-refresh:hover {
-      background: rgba(255, 255, 255, 0.12);
-      transform: translateY(-2px);
-    }
-
-    .captcha-refresh:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
+    .captcha-download[hidden] { display: none; }
 
     /* ===== АДАПТИВ ===== */
     @media (max-width: 720px) {
@@ -1262,17 +1068,16 @@
       .social-card,
       .misc-card { padding: 26px 18px 24px; }
       .history-body { padding-left: 14px; }
-      .btn-install, .btn-locked { padding: 18px 40px; font-size: 0.95rem; width: 100%; }
+      .btn-install { padding: 18px 40px; font-size: 0.95rem; width: 100%; }
       .alert-box { padding: 28px 22px 24px; border-radius: 20px; }
       .req-table { font-size: 0.86rem; }
       .req-table tbody th { width: 45%; }
       .social-btn,
       .misc-btn { width: 100%; }
-      .captcha-grid { gap: 8px; }
     }
 
     @media (max-width: 400px) {
-      .btn-install, .btn-locked { padding: 16px 24px; font-size: 0.88rem; letter-spacing: 1px; }
+      .btn-install { padding: 16px 24px; font-size: 0.88rem; letter-spacing: 1px; }
       .bottom-note { font-size: 0.82rem; }
       .floor-features li { font-size: 0.9rem; padding: 11px 14px; }
       .floor-features .fi-icon { width: 34px; height: 34px; }
@@ -1298,9 +1103,8 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      html { scroll-behavior: auto; }
       .blob { animation: none !important; }
-      .floor-card--rainbow::before { animation: none !important; }
-      .release-soon-note svg { animation: none !important; }
     }
   </style>
 </head>
@@ -1322,11 +1126,11 @@
     <p class="brand-tagline"><strong>НубГеймс</strong> — захватывающие игры без интернета.</p>
   </header>
 
-  <!-- ===== FLOOR666 v1.2.1 — СКОРО РЕЛИЗ ===== -->
-  <section class="floor-card floor-card--rainbow" aria-labelledby="floorTitle121">
+  <!-- ===== FLOOR666 v1.2.1 ===== -->
+  <section class="floor-card" aria-labelledby="floorTitle121">
     <div class="floor-header">
       <h2 class="floor-title" id="floorTitle121">Floor666</h2>
-      <span class="floor-version floor-version--rainbow">v1.2.1</span>
+      <span class="floor-version">v1.2.1</span>
     </div>
     <p class="floor-tagline">Крупное обновление! <em>Новая графика, контент и оптимизация.</em></p>
 
@@ -1373,24 +1177,13 @@
 
     <div class="release-block">
       <button type="button"
-              class="btn-locked"
+              class="btn-install"
               id="download121Trigger"
-              disabled
-              aria-disabled="true"
-              aria-label="Floor666 v1.2.1 — скоро релиз, скачивание недоступно">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="5" y="11" width="14" height="10" rx="2"/>
-          <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
-        </svg>
-        Скачать
+              aria-haspopup="dialog"
+              aria-label="Установить Floor666 v1.2.1 — открыть требования">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+        Установить
       </button>
-      <span class="release-soon-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5l3 2"/>
-        </svg>
-        Скоро релиз…
-      </span>
     </div>
   </section>
 
@@ -1450,47 +1243,6 @@
               id="download120Trigger"
               aria-haspopup="dialog"
               aria-label="Установить Floor666 v1.2.0 — открыть требования">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
-        Установить
-      </button>
-    </div>
-  </section>
-
-  <!-- ===== FLOOR666 v1.1.2 ===== -->
-  <section class="floor-card" aria-labelledby="floorTitle112">
-    <div class="floor-header">
-      <h2 class="floor-title" id="floorTitle112">Floor666</h2>
-      <span class="floor-version">v1.1.2</span>
-    </div>
-    <p class="floor-tagline">Доступная версия игры. <em>Установите сейчас.</em></p>
-
-    <ul class="floor-features">
-      <li>
-        <span class="fi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 4h16v16H4z"/>
-            <path d="M15 4v16"/>
-            <circle cx="17.5" cy="12" r="0.8"/>
-          </svg>
-        </span>
-        Плавная анимация дверей
-      </li>
-      <li>
-        <span class="fi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5 2.5-2.5z"/>
-          </svg>
-        </span>
-        Исправление ошибок
-      </li>
-    </ul>
-
-    <div class="release-block">
-      <button type="button"
-              class="btn-install"
-              id="installTrigger"
-              aria-haspopup="dialog"
-              aria-label="Установить Floor666 v1.1.2 — открыть требования">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
         Установить
       </button>
@@ -1615,6 +1367,69 @@
 
 </div>
 
+<!-- ===== ОКНО ТРЕБОВАНИЙ: Floor666 v1.2.1 ===== -->
+<div class="alert-overlay" id="requirements121Modal" role="dialog" aria-modal="true" aria-labelledby="req121Title" aria-hidden="true">
+  <div class="alert-box req-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v5"/>
+        <circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <p class="alert-text" id="req121Title" style="text-align: center;">
+      Посмотрите, <strong>соответствует ли минимальным требованиям</strong> ваш компьютер?
+    </p>
+
+    <table class="req-table">
+      <thead>
+        <tr>
+          <th scope="col">Параметр</th>
+          <th scope="col">Минимум</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Операционная система</th>
+          <td>Windows 10 / 11 (64-bit), Linux, macOS</td>
+        </tr>
+        <tr>
+          <th scope="row">Графический API</th>
+          <td>Vulkan 1.0+</td>
+        </tr>
+        <tr>
+          <th scope="row">Видеокарта</th>
+          <td>С поддержкой Vulkan (NVIDIA GTX 1050 / AMD RX 560 / Intel HD 620 и выше)</td>
+        </tr>
+        <tr>
+          <th scope="row">Процессор</th>
+          <td>2 ядра, 2.0 ГГц (x86_64)</td>
+        </tr>
+        <tr>
+          <th scope="row">Оперативная память</th>
+          <td>4 ГБ</td>
+        </tr>
+        <tr>
+          <th scope="row">Свободное место</th>
+          <td>≈ 1 ГБ</td>
+        </tr>
+        <tr>
+          <th scope="row">Движок</th>
+          <td>Godot 4 (рендер Vulkan / Forward+)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="req-note">
+      Если ваш компьютер не соответствует минимальным требованиям, игра может не запуститься или работать некорректно.
+    </p>
+
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
+      <button type="button" class="alert-ok-btn" id="goCaptcha121">ОК</button>
+    </div>
+  </div>
+</div>
+
 <!-- ===== ОКНО ТРЕБОВАНИЙ: Floor666 v1.2.0 ===== -->
 <div class="alert-overlay" id="requirements120Modal" role="dialog" aria-modal="true" aria-labelledby="req120Title" aria-hidden="true">
   <div class="alert-box req-box">
@@ -1678,82 +1493,7 @@
   </div>
 </div>
 
-<!-- ===== ОКНО ТРЕБОВАНИЙ: Floor666 v1.1.2 ===== -->
-<div class="alert-overlay" id="requirements112Modal" role="dialog" aria-modal="true" aria-labelledby="req112Title" aria-hidden="true">
-  <div class="alert-box req-box">
-    <span class="alert-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="M12 8v5"/>
-        <circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
-      </svg>
-    </span>
-    <p class="alert-text" id="req112Title" style="text-align: center;">
-      Посмотрите, <strong>соответствует ли минимальным требованиям</strong> ваш компьютер?
-    </p>
-
-    <table class="req-table">
-      <thead>
-        <tr>
-          <th scope="col">Параметр</th>
-          <th scope="col">Минимум</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Операционная система</th>
-          <td>Windows 10 / 11 (64-bit), Linux, macOS</td>
-        </tr>
-        <tr>
-          <th scope="row">Графический API</th>
-          <td>Vulkan 1.0+</td>
-        </tr>
-        <tr>
-          <th scope="row">Видеокарта</th>
-          <td>С поддержкой Vulkan (NVIDIA GTX 1050 / AMD RX 560 / Intel HD 620 и выше)</td>
-        </tr>
-        <tr>
-          <th scope="row">Процессор</th>
-          <td>2 ядра, 2.0 ГГц (x86_64)</td>
-        </tr>
-        <tr>
-          <th scope="row">Оперативная память</th>
-          <td>4 ГБ</td>
-        </tr>
-        <tr>
-          <th scope="row">Свободное место</th>
-          <td>≈ 1 ГБ</td>
-        </tr>
-        <tr>
-          <th scope="row">Движок</th>
-          <td>Godot 4 (рендер Vulkan / Forward+)</td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="req-note">
-      Если ваш компьютер не соответствует минимальным требованиям, игра может не запуститься или работать некорректно.
-    </p>
-
-    <div class="alert-warning alert-warning-red">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
-        <path d="M12 9v5"/>
-        <circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none"/>
-      </svg>
-      <p>
-        <strong>Настоятельно рекомендуем установить новейшую версию:</strong>
-        в ней больше контента, лучше оптимизация и меньше ошибок.
-      </p>
-    </div>
-
-    <div class="alert-actions">
-      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
-      <button type="button" class="alert-ok-btn" id="goCaptcha112">ОК</button>
-    </div>
-  </div>
-</div>
-
-<!-- ===== УНИВЕРСАЛЬНОЕ ОКНО ПРОВЕРКИ НА РОБОТА ===== -->
+<!-- ===== ОКНО ПРОВЕРКИ: Cloudflare Turnstile ===== -->
 <div class="alert-overlay" id="captchaModal" role="dialog" aria-modal="true" aria-labelledby="captchaTitle" aria-hidden="true">
   <div class="alert-box captcha-box">
     <span class="alert-icon" aria-hidden="true">
@@ -1763,17 +1503,16 @@
       </svg>
     </span>
     <p class="captcha-title" id="captchaTitle">Проверка на робота</p>
-    <p class="captcha-subtitle">Выберите все картинки, соответствующие заданию. Это защита от автоматических загрузок.</p>
-    <p class="captcha-task" id="captchaTask">Выберите все изображения с 🎮</p>
+    <p class="captcha-subtitle">Подтвердите, что вы человек. Проверка защищена Cloudflare Turnstile.</p>
 
-    <div class="captcha-grid" id="captchaGrid" role="group" aria-label="Сетка изображений для проверки"></div>
+    <div class="turnstile-box" id="turnstileBox"></div>
 
     <p class="captcha-status" id="captchaStatus" role="status" aria-live="polite"></p>
-    <p class="captcha-timer" id="captchaTimer"></p>
 
     <div class="alert-actions">
-      <button type="button" class="captcha-refresh" id="captchaRefresh">Обновить</button>
-      <button type="button" class="captcha-verify-btn" id="captchaVerify" disabled>Подтвердить</button>
+      <button type="button" class="alert-close-btn" id="captchaCancel" data-close>Отмена</button>
+      <a class="captcha-verify-btn captcha-download" id="captchaDownload" hidden
+         target="_blank" rel="noopener noreferrer">Скачать</a>
     </div>
   </div>
 </div>
@@ -1835,7 +1574,7 @@
       </svg>
     </span>
     <p class="alert-text" id="softwareTitle">
-      Для Floor666 используется <strong>Godot версии 4</strong>.
+      Для Floor666 используется <strong>Godot версии 4.7</strong>.
     </p>
     <div class="alert-warning">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1855,15 +1594,21 @@
   (function () {
     'use strict';
 
+    /* ============================================================
+       ⚙️ НАСТРОЙКИ — ЗАПОЛНИ ПОСЛЕ ШАГОВ 2 И 3 ИНСТРУКЦИИ
+    ============================================================ */
+    const TURNSTILE_SITEKEY = 'ВСТАВЬ_SITEKEY_ИЗ_ШАГА_2';
+    const WORKER_URL = 'https://noobgames-download.ВСТАВЬ-СВОЙ-ПОДДОМЕН.workers.dev';
+
     /* ---------- Утилиты для открытия/закрытия модалок ---------- */
     let lastTrigger = null;
 
     function openAlert(overlay, trigger) {
-      lastTrigger = trigger || null;
+      if (trigger) lastTrigger = trigger;
       overlay.classList.add('open');
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      const focusable = overlay.querySelector('.alert-close-btn, .alert-ok-btn, .captcha-refresh, .captcha-verify-btn, a, button');
+      const focusable = overlay.querySelector('button:not([disabled]), a[href]');
       if (focusable) setTimeout(function () { focusable.focus(); }, 60);
     }
 
@@ -1871,45 +1616,38 @@
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      if (lastTrigger) lastTrigger.focus();
+      if (lastTrigger && !lastTrigger.closest('.alert-overlay')) lastTrigger.focus();
     }
 
-    /* ---------- Ссылки на скачивание ---------- */
-    const DOWNLOAD_LINKS = {
-      '120': 'https://drive.google.com/file/d/1E3LM4iBshj_uIiGNgaEjGLYXkonIB5Bo/view?usp=sharing',
-      '112': 'https://drive.google.com/drive/folders/1ZZdCmgLnHg_ZxGDVS5yksLRkJjpJ8ZKU'
-    };
-
+    /* ---------- Требования → проверка ---------- */
     let pendingDownloadKey = null;
     let pendingDownloadOverlay = null;
+    let captchaReturnTrigger = null;
 
-    /* ---------- Открытие окна требований ---------- */
+    const requirements121Modal = document.getElementById('requirements121Modal');
     const requirements120Modal = document.getElementById('requirements120Modal');
-    const requirements112Modal = document.getElementById('requirements112Modal');
-
-    document.getElementById('download120Trigger').addEventListener('click', function () {
-      pendingDownloadKey = '120';
-      pendingDownloadOverlay = requirements120Modal;
-      openAlert(requirements120Modal, this);
-    });
-
-    document.getElementById('installTrigger').addEventListener('click', function () {
-      pendingDownloadKey = '112';
-      pendingDownloadOverlay = requirements112Modal;
-      openAlert(requirements112Modal, this);
-    });
-
-    /* ---------- Кнопки "ОК" в окнах требований ведут на капчу ---------- */
     const captchaModal = document.getElementById('captchaModal');
+
+    function bindInstall(btnId, key, modal) {
+      document.getElementById(btnId).addEventListener('click', function () {
+        pendingDownloadKey = key;
+        pendingDownloadOverlay = modal;
+        captchaReturnTrigger = this;
+        openAlert(modal, this);
+      });
+    }
+
+    bindInstall('download121Trigger', '121', requirements121Modal);
+    bindInstall('download120Trigger', '120', requirements120Modal);
 
     function goToCaptcha() {
       if (pendingDownloadOverlay) closeAlert(pendingDownloadOverlay);
-      openAlert(captchaModal, document.getElementById('captchaVerify'));
-      startCaptcha();
+      openAlert(captchaModal, captchaReturnTrigger);
+      startTurnstile();
     }
 
+    document.getElementById('goCaptcha121').addEventListener('click', goToCaptcha);
     document.getElementById('goCaptcha120').addEventListener('click', goToCaptcha);
-    document.getElementById('goCaptcha112').addEventListener('click', goToCaptcha);
 
     /* ---------- Окна "Разное" ---------- */
     const rightsModal = document.getElementById('rightsModal');
@@ -1930,204 +1668,115 @@
     /* ---------- Закрытие модалок ---------- */
     document.querySelectorAll('.alert-overlay').forEach(function (overlay) {
       overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) {
-          if (overlay === captchaModal) stopCaptchaTimer();
-          closeAlert(overlay);
-        }
+        if (e.target === overlay) closeAlert(overlay);
       });
       overlay.querySelectorAll('[data-close]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          if (overlay === captchaModal) stopCaptchaTimer();
-          closeAlert(overlay);
-        });
+        btn.addEventListener('click', function () { closeAlert(overlay); });
       });
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         const open = document.querySelector('.alert-overlay.open');
-        if (open) {
-          if (open === captchaModal) stopCaptchaTimer();
-          closeAlert(open);
+        if (open) closeAlert(open);
+      }
+      /* Ловушка фокуса: Tab не уходит из открытой модалки */
+      if (e.key === 'Tab') {
+        const open = document.querySelector('.alert-overlay.open');
+        if (!open) return;
+        const items = Array.from(open.querySelectorAll('button:not([disabled]), a[href], iframe'))
+          .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
         }
       }
     });
 
     /* ============================================================
-       CAPTCHA — проверка "выберите все картинки с 🎮"
+       TURNSTILE + WORKER
+       Токен проверяется на сервере (Worker), ссылки в коде сайта нет.
     ============================================================ */
-    const EMOJI_POOL = ['🎮', '💀', '🔫', '⚔️', '🎲', '👾', '🕹️'];
-    const GRID_SIZE = 9;
-
-    const captchaGrid = document.getElementById('captchaGrid');
     const captchaStatus = document.getElementById('captchaStatus');
-    const captchaTask = document.getElementById('captchaTask');
-    const captchaVerify = document.getElementById('captchaVerify');
-    const captchaRefresh = document.getElementById('captchaRefresh');
-    const captchaTimer = document.getElementById('captchaTimer');
+    const captchaDownload = document.getElementById('captchaDownload');
+    const captchaCancel = document.getElementById('captchaCancel');
 
-    let captchaTargetEmoji = null;
-    let captchaTiles = [];
-    let captchaTimerId = null;
-    let captchaSecondsLeft = 90;
+    let tsWidgetId = null;
+    let tsBusy = false;
 
-    function shuffle(arr) {
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
-      }
-      return arr;
+    function setStatus(text, cls) {
+      captchaStatus.textContent = text;
+      captchaStatus.className = 'captcha-status' + (cls ? ' ' + cls : '');
     }
 
-    function makeTileSVG(emoji) {
-      const palette = [
-        ['#1b1b28', '#2a2a3d'],
-        ['#241a2e', '#3a2a48'],
-        ['#1a2430', '#2a3a4a'],
-        ['#2a2018', '#3d2e20'],
-        ['#1c2a1c', '#2d3d2a']
-      ];
-      const pair = palette[Math.floor(Math.random() * palette.length)];
-      const svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">' +
-          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0" stop-color="' + pair[0] + '"/>' +
-            '<stop offset="1" stop-color="' + pair[1] + '"/>' +
-          '</linearGradient></defs>' +
-          '<rect width="100" height="100" fill="url(#g)"/>' +
-          '<circle cx="' + (10 + Math.random() * 80) + '" cy="' + (10 + Math.random() * 80) + '" r="' + (5 + Math.random() * 10) + '" fill="rgba(255,255,255,0.03)"/>' +
-          '<text x="50" y="50" font-size="46" text-anchor="middle" dominant-baseline="central" ' +
-            'style="font-family:AppleColorEmoji,Segoe UI Emoji,NotoColorEmoji,sans-serif">' + emoji + '</text>' +
-        '</svg>';
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    function startTurnstile() {
+      tsBusy = false;
+      captchaDownload.hidden = true;
+      captchaDownload.removeAttribute('href');
+      captchaCancel.textContent = 'Отмена';
+      setStatus('Подтвердите, что вы человек.', '');
+      renderWhenReady(0);
     }
 
-    function buildCaptcha() {
-      const targetIndex = Math.floor(Math.random() * EMOJI_POOL.length);
-      captchaTargetEmoji = EMOJI_POOL[targetIndex];
-
-      const targetCount = 2 + Math.floor(Math.random() * 2);
-
-      const others = EMOJI_POOL.filter(function (e) { return e !== captchaTargetEmoji; });
-      const tiles = [];
-      for (let i = 0; i < targetCount; i++) tiles.push(captchaTargetEmoji);
-      while (tiles.length < GRID_SIZE) {
-        tiles.push(others[Math.floor(Math.random() * others.length)]);
-      }
-      shuffle(tiles);
-
-      captchaTiles = [];
-      captchaGrid.innerHTML = '';
-      tiles.forEach(function (emoji, idx) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'captcha-tile';
-        btn.setAttribute('aria-pressed', 'false');
-        btn.setAttribute('aria-label', 'Плитка ' + (idx + 1) + ': ' + emoji);
-        btn.innerHTML = '<img alt="" src="' + makeTileSVG(emoji) + '">';
-        btn.addEventListener('click', function () {
-          btn.classList.toggle('is-selected');
-          const selected = btn.classList.contains('is-selected');
-          btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-          updateCaptchaVerifyState();
-        });
-        captchaGrid.appendChild(btn);
-        captchaTiles.push({ el: btn, emoji: emoji, selected: false });
-      });
-
-      captchaTask.textContent = 'Выберите все изображения с ' + captchaTargetEmoji;
-      captchaStatus.textContent = '';
-      captchaStatus.className = 'captcha-status';
-      updateCaptchaVerifyState();
-    }
-
-    function updateCaptchaVerifyState() {
-      const anySelected = captchaTiles.some(function (t) {
-        return t.el.classList.contains('is-selected');
-      });
-      captchaVerify.disabled = !anySelected;
-    }
-
-    function getSelectedEmojis() {
-      return captchaTiles
-        .filter(function (t) { return t.el.classList.contains('is-selected'); })
-        .map(function (t) { return t.emoji; });
-    }
-
-    function startCaptchaTimerLoop() {
-      captchaTimerId = setInterval(function () {
-        captchaSecondsLeft--;
-        updateCaptchaTimerText();
-        if (captchaSecondsLeft <= 0) {
-          stopCaptchaTimer();
-          captchaStatus.textContent = 'Время вышло. Сгенерирована новая проверка.';
-          captchaStatus.className = 'captcha-status is-error';
-          buildCaptcha();
-          captchaSecondsLeft = 90;
-          updateCaptchaTimerText();
-          startCaptchaTimerLoop();
+    function renderWhenReady(tries) {
+      if (window.turnstile) {
+        if (tsWidgetId === null) {
+          tsWidgetId = window.turnstile.render('#turnstileBox', {
+            sitekey: TURNSTILE_SITEKEY,
+            theme: 'dark',
+            callback: onToken,
+            'error-callback': function () {
+              setStatus('Не удалось пройти проверку. Попробуйте ещё раз.', 'is-error');
+            },
+            'expired-callback': function () {
+              captchaDownload.hidden = true;
+              setStatus('Время проверки истекло. Пройдите её ещё раз.', 'is-error');
+            }
+          });
+        } else {
+          window.turnstile.reset(tsWidgetId);
         }
-      }, 1000);
-    }
-
-    function startCaptcha() {
-      stopCaptchaTimer();
-      buildCaptcha();
-      captchaSecondsLeft = 90;
-      updateCaptchaTimerText();
-      startCaptchaTimerLoop();
-    }
-
-    function stopCaptchaTimer() {
-      if (captchaTimerId) {
-        clearInterval(captchaTimerId);
-        captchaTimerId = null;
-      }
-    }
-
-    function updateCaptchaTimerText() {
-      captchaTimer.textContent = 'Осталось: ' + captchaSecondsLeft + ' сек.';
-    }
-
-    /* ---------- Проверка ответа ---------- */
-    captchaVerify.addEventListener('click', function () {
-      const selected = getSelectedEmojis();
-      if (selected.length === 0) return;
-
-      const targetTiles = captchaTiles.filter(function (t) { return t.emoji === captchaTargetEmoji; });
-      const allTargetsSelected = targetTiles.every(function (t) {
-        return t.el.classList.contains('is-selected');
-      });
-      const noWrongSelected = selected.every(function (e) { return e === captchaTargetEmoji; });
-
-      if (allTargetsSelected && noWrongSelected) {
-        captchaStatus.textContent = 'Проверка пройдена! Перенаправляем…';
-        captchaStatus.className = 'captcha-status is-ok';
-        captchaVerify.disabled = true;
-        stopCaptchaTimer();
-
-        const url = DOWNLOAD_LINKS[pendingDownloadKey] || DOWNLOAD_LINKS['120'];
-        setTimeout(function () {
-          closeAlert(captchaModal);
-          window.open(url, '_blank', 'noopener,noreferrer');
-        }, 700);
+      } else if (tries < 50) {
+        setTimeout(function () { renderWhenReady(tries + 1); }, 200);
       } else {
-        captchaStatus.textContent = 'Неверно. Выберите заново — проверка обновлена.';
-        captchaStatus.className = 'captcha-status is-error';
-        stopCaptchaTimer();
-        buildCaptcha();
-        captchaSecondsLeft = 90;
-        updateCaptchaTimerText();
-        startCaptchaTimerLoop();
+        setStatus('Проверка не загрузилась. Обновите страницу или отключите блокировщик.', 'is-error');
       }
-    });
+    }
 
-    captchaRefresh.addEventListener('click', function () {
-      stopCaptchaTimer();
-      buildCaptcha();
-      captchaSecondsLeft = 90;
-      updateCaptchaTimerText();
-      startCaptchaTimerLoop();
+    async function onToken(token) {
+      if (tsBusy) return;
+      tsBusy = true;
+      setStatus('Проверка пройдена! Получаем ссылку…', 'is-ok');
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: token, version: pendingDownloadKey })
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (res.ok && data.url) {
+          captchaDownload.href = data.url;
+          captchaDownload.hidden = false;
+          captchaCancel.textContent = 'Закрыть';
+          setStatus('Готово! Нажмите «Скачать».', 'is-ok');
+          captchaDownload.focus();
+        } else {
+          setStatus('Сервер отклонил проверку. Попробуйте ещё раз.', 'is-error');
+          if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId);
+        }
+      } catch (err) {
+        setStatus('Нет связи с сервером проверки. Попробуйте позже.', 'is-error');
+        if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId);
+      }
+      tsBusy = false;
+    }
+
+    captchaDownload.addEventListener('click', function () {
+      setTimeout(function () { closeAlert(captchaModal); }, 200);
     });
 
   })();
