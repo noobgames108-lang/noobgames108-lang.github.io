@@ -3,22 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <title>Технический ремонт — NoobGames</title>
+  <meta name="description" content="NoobGamesPlatform — новый удобный и быстрый способ скачивания ПО от студии NoobGames.">
+  <title>NoobGamesPlatform — Floor666 v1.2.1</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style>
     :root {
       --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-bg-hover: rgba(255, 255, 255, 0.08);
       --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-border-strong: rgba(255, 255, 255, 0.22);
       --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
       --glass-blur: 20px;
       --accent: #ffd400;
+      --accent-soft: #ffe14d;
       --text: #eaeaec;
       --text-dim: rgba(234, 234, 236, 0.6);
+      --text-faint: rgba(234, 234, 236, 0.35);
       --radius-lg: 32px;
+      --radius-md: 22px;
+      --radius-sm: 16px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100vh;
@@ -27,7 +36,7 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       padding: 32px 20px;
       overflow-x: hidden;
       position: relative;
@@ -40,7 +49,8 @@
       inset: 0;
       z-index: -2;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, #0b0b14 0%, #030305 65%);
+      background:
+        radial-gradient(circle at 50% 40%, #0b0b14 0%, #030305 65%);
       contain: strict;
     }
 
@@ -112,10 +122,10 @@
       contain: strict;
     }
 
-    /* ===== КАРТОЧКА ===== */
+    /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
     .app {
       position: relative;
-      max-width: 560px;
+      max-width: 1100px;
       width: 100%;
       background: var(--glass-bg);
       backdrop-filter: blur(var(--glass-blur)) saturate(140%);
@@ -126,11 +136,10 @@
         var(--glass-shadow),
         inset 0 1px 0 rgba(255, 255, 255, 0.08),
         inset 0 -1px 0 rgba(255, 255, 255, 0.03);
-      padding: 52px 40px 48px;
+      padding: 44px 40px 40px;
       overflow: hidden;
-      text-align: center;
-      isolation: isolate;
       animation: appIn 0.9s var(--ease) both;
+      isolation: isolate;
     }
 
     .app::before {
@@ -142,36 +151,164 @@
       pointer-events: none;
     }
 
-    .app::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent), #e08600, transparent);
-      opacity: 0.7;
-    }
-
     @keyframes appIn {
       from { opacity: 0; transform: translateY(24px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .warn-icon {
+    /* ===== ВЕРХНИЙ БЛОК: NoobGames ===== */
+    .brand-header {
+      text-align: center;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .brand-header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px; left: 20%; right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 212, 0, 0.5), transparent);
+    }
+
+    .brand-title {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.45) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px rgba(255, 212, 0, 0.12);
+    }
+
+    .brand-tagline {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      color: var(--text-dim);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-tagline strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ===== СЕКЦИЯ FLOOR666 ===== */
+    .floor-card {
+      position: relative;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .floor-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), #e08600, var(--accent), transparent);
+      opacity: 0.7;
+    }
+
+    .floor-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .floor-title {
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, rgba(255, 212, 0, 0.9) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .floor-version {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 212, 0, 0.1);
+      border: 1px solid rgba(255, 212, 0, 0.3);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .floor-tagline {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-bottom: 26px;
+    }
+
+    .floor-tagline em {
+      font-style: normal;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .floor-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .floor-features li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+      transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+
+    .floor-features li:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .floor-features .fi-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 72px;
-      height: 72px;
-      margin-bottom: 22px;
-      border-radius: 20px;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 11px;
       background: rgba(255, 212, 0, 0.1);
-      border: 1px solid rgba(255, 212, 0, 0.3);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 212, 0, 0.28);
     }
 
-    .warn-icon svg {
-      width: 34px;
-      height: 34px;
+    .floor-features .fi-icon svg {
+      width: 20px;
+      height: 20px;
       fill: none;
       stroke: var(--accent);
       stroke-width: 2;
@@ -179,42 +316,785 @@
       stroke-linejoin: round;
     }
 
-    .title {
-      font-size: clamp(1.6rem, 5vw, 2.2rem);
+    .release-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Активная кнопка "Установить" */
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, #e08600 100%);
+      color: #0a0a0a;
+      padding: 20px 64px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow:
+        0 12px 40px rgba(255, 212, 0, 0.25),
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+      will-change: transform;
+    }
+
+    .btn-install::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transition: left 0.7s var(--ease);
+    }
+
+    .btn-install:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow:
+        0 20px 50px rgba(255, 212, 0, 0.35),
+        0 6px 16px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .btn-install:hover::before { left: 100%; }
+    .btn-install:active { transform: translateY(-1px) scale(0.99); }
+    .btn-install:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+    .btn-install svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ===== ИСТОРИЯ СТУДИИ ===== */
+    .history-card {
+      position: relative;
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .history-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(120, 150, 255, 0.6), rgba(180, 120, 255, 0.6), transparent);
+      opacity: 0.7;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .history-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: rgba(120, 150, 255, 0.1);
+      border: 1px solid rgba(120, 150, 255, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .history-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: #9bb0ff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .history-title {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
       font-weight: 800;
       letter-spacing: -0.8px;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #ffffff 0%, rgba(255, 212, 0, 0.9) 100%);
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, rgba(155, 176, 255, 0.9) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .desc {
-      font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+    .history-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 18px;
+      border-left: 2px solid rgba(120, 150, 255, 0.25);
+    }
+
+    .history-body p {
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
       line-height: 1.7;
       color: var(--text-dim);
       font-weight: 400;
-      max-width: 42ch;
-      margin: 0 auto;
     }
 
-    .desc strong { color: var(--text); font-weight: 600; }
-
-    .footnote {
-      margin-top: 26px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.85rem;
+    .history-body p:first-child {
+      color: var(--text);
       font-weight: 500;
-      color: rgba(234, 234, 236, 0.35);
     }
 
-    @media (max-width: 520px) {
-      .app { padding: 40px 24px 36px; border-radius: 26px; }
-      .warn-icon { width: 62px; height: 62px; border-radius: 18px; }
-      .warn-icon svg { width: 30px; height: 30px; }
+    .history-body .hl {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .history-body .hl-blue {
+      color: #9bb0ff;
+      font-weight: 600;
+    }
+
+    /* ===== СОЦСЕТИ СТУДИИ ===== */
+    .social-card {
+      position: relative;
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .social-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(60, 170, 255, 0.7), rgba(60, 200, 255, 0.7), transparent);
+      opacity: 0.8;
+    }
+
+    .social-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: rgba(60, 170, 255, 0.1);
+      border: 1px solid rgba(60, 170, 255, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .social-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: #4cb6ff;
+    }
+
+    .social-title {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, rgba(90, 190, 255, 0.9) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-desc {
+      font-size: clamp(0.92rem, 2vw, 1rem);
+      line-height: 1.6;
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .social-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 32px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid rgba(60, 170, 255, 0.5);
+      color: #e8f6ff;
+      background: linear-gradient(135deg, #2a9cf0 0%, #1a6fbf 100%);
+      box-shadow:
+        0 10px 30px rgba(50, 150, 240, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 40px rgba(50, 150, 240, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .social-btn:active { transform: translateY(0) scale(0.99); }
+    .social-btn:focus-visible { outline: 2px solid #4cb6ff; outline-offset: 4px; }
+
+    .social-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* ===== РАЗНОЕ ===== */
+    .misc-card {
+      position: relative;
+      margin-top: 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .misc-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(200, 200, 220, 0.5), rgba(220, 220, 240, 0.5), transparent);
+      opacity: 0.7;
+    }
+
+    .misc-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .misc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: rgba(200, 200, 220, 0.08);
+      border: 1px solid rgba(200, 200, 220, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .misc-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: #d4d4e8;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .misc-title {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, rgba(210, 210, 230, 0.85) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .misc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .misc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .misc-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .misc-btn:active { transform: translateY(0) scale(0.99); }
+    .misc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    /* ===== НИЖНИЙ БЛОК ===== */
+    .bottom-note {
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-sm);
+      padding: 16px 22px;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .age-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(255, 212, 0, 0.1);
+      border: 1px solid rgba(255, 212, 0, 0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+    .alert-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 5, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease), visibility 0.35s var(--ease);
+    }
+
+    .alert-overlay.open { visibility: visible; opacity: 1; }
+
+    .alert-box {
+      position: relative;
+      background: linear-gradient(180deg, #1a1a22 0%, #12121a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 34px 30px 28px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.45s var(--ease);
+      text-align: center;
+    }
+
+    .alert-overlay.open .alert-box { transform: translateY(0) scale(1); }
+
+    .alert-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 12%; right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      pointer-events: none;
+    }
+
+    .alert-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .alert-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .alert-text {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-dim);
+      font-weight: 400;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .alert-text strong { color: var(--text); font-weight: 600; }
+
+    .alert-text a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 212, 0, 0.4);
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+      word-break: break-all;
+    }
+
+    .alert-text a:hover { color: #fff; border-bottom-color: #fff; }
+
+    .alert-warning {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(255, 200, 60, 0.08);
+      border: 1px solid rgba(255, 200, 60, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .alert-warning svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      fill: none;
+      stroke: #ffd452;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .alert-warning p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ffe7b0;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .alert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .alert-close-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 14px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+    }
+
+    .alert-close-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .alert-close-btn:active { transform: translateY(0) scale(0.98); }
+    .alert-close-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ===== ОКНО ТРЕБОВАНИЙ (янтарное) ===== */
+    .req-box {
+      background: linear-gradient(180deg, #2a2207 0%, #1a1404 100%);
+      border: 1px solid rgba(255, 200, 70, 0.55);
+      max-width: 560px;
+      box-shadow:
+        0 24px 80px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(255, 200, 70, 0.15),
+        0 0 60px rgba(255, 190, 40, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .req-box::before {
+      background: linear-gradient(90deg, transparent, #ffcf4b, transparent);
+    }
+
+    .req-box .alert-icon {
+      background: rgba(255, 200, 60, 0.12);
+      border-color: rgba(255, 200, 70, 0.4);
+    }
+
+    .req-box .alert-icon svg { stroke: #ffd452; }
+
+    .req-box .alert-text { color: #fff0c4; }
+    .req-box .alert-text strong { color: #ffe08a; }
+
+    .req-box .alert-ok-btn {
+      border-color: rgba(255, 210, 90, 0.6);
+      color: #1a1200;
+      background: linear-gradient(135deg, #ffd452 0%, #d69500 100%);
+      box-shadow: 0 8px 24px rgba(255, 200, 60, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .req-box .alert-ok-btn:hover {
+      box-shadow: 0 12px 32px rgba(255, 200, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .req-box .alert-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 210, 90, 0.3);
+      color: #fff0c4;
+    }
+
+    .req-box .alert-close-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .alert-ok-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 14px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+    .alert-ok-btn:hover { transform: translateY(-2px); }
+    .alert-ok-btn:active { transform: translateY(0) scale(0.98); }
+    .alert-ok-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+    /* Таблица требований */
+    .req-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      text-align: left;
+      color: #fff0c4;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .req-table thead th {
+      background: rgba(255, 200, 60, 0.14);
+      color: #ffe08a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 200, 70, 0.25);
+    }
+
+    .req-table tbody th,
+    .req-table tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 200, 70, 0.12);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .req-table tbody th {
+      color: #ffe08a;
+      font-weight: 700;
+      width: 42%;
+      background: rgba(255, 200, 60, 0.05);
+    }
+
+    .req-table tbody td { color: #f4e6bd; }
+
+    .req-table tbody tr:last-child th,
+    .req-table tbody tr:last-child td { border-bottom: none; }
+
+    .req-note {
+      font-size: 0.8rem;
+      color: rgba(255, 240, 196, 0.55);
+      margin: 4px 0 6px;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* ===== ОКНО ПРОВЕРКИ (Turnstile) ===== */
+    .captcha-box {
+      max-width: 460px;
+    }
+
+    .captcha-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .captcha-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .turnstile-box {
+      display: flex;
+      justify-content: center;
+      margin: 4px 0 10px;
+      min-height: 65px;
+    }
+
+    .captcha-status {
+      min-height: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+      text-align: center;
+    }
+
+    .captcha-status.is-error { color: #ff6b6b; }
+    .captcha-status.is-ok { color: #4ade80; }
+
+    .captcha-verify-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      color: #0a0a0a;
+      background: linear-gradient(135deg, var(--accent), #e08600);
+      box-shadow: 0 8px 24px rgba(255, 212, 0, 0.3);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), opacity 0.2s var(--ease);
+    }
+
+    .captcha-verify-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 212, 0, 0.45);
+    }
+
+    .captcha-verify-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Кнопка-ссылка "Скачать" после успешной проверки */
+    .captcha-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .captcha-download[hidden] { display: none; }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 720px) {
+      .app { padding: 30px 20px 28px; border-radius: 26px; }
+      .floor-card { padding: 26px 18px 24px; }
+      .history-card,
+      .social-card,
+      .misc-card { padding: 26px 18px 24px; }
+      .history-body { padding-left: 14px; }
+      .btn-install { padding: 18px 40px; font-size: 0.95rem; width: 100%; }
+      .alert-box { padding: 28px 22px 24px; border-radius: 20px; }
+      .req-table { font-size: 0.86rem; }
+      .req-table tbody th { width: 45%; }
+      .social-btn,
+      .misc-btn { width: 100%; }
+    }
+
+    @media (max-width: 400px) {
+      .btn-install { padding: 16px 24px; font-size: 0.88rem; letter-spacing: 1px; }
+      .bottom-note { font-size: 0.82rem; }
+      .floor-features li { font-size: 0.9rem; padding: 11px 14px; }
+      .floor-features .fi-icon { width: 34px; height: 34px; }
+      .floor-features .fi-icon svg { width: 18px; height: 18px; }
+      .history-icon,
+      .social-icon,
+      .misc-icon { width: 40px; height: 40px; }
+      .history-icon svg,
+      .social-icon svg,
+      .misc-icon svg { width: 20px; height: 20px; }
+      .alert-text { font-size: 0.95rem; }
+      .alert-close-btn,
+      .alert-ok-btn { width: 100%; flex: 1 1 100%; }
+      .req-table { font-size: 0.8rem; }
+      .req-table thead th,
+      .req-table tbody th,
+      .req-table tbody td { padding: 8px 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -223,6 +1103,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+      html { scroll-behavior: auto; }
       .blob { animation: none !important; }
     }
   </style>
@@ -237,26 +1118,712 @@
 </div>
 <div class="bg-grain" aria-hidden="true"></div>
 
-<main class="app">
-  <span class="warn-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24">
-      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
-      <path d="M12 9v5"/>
-      <circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none"/>
-    </svg>
-  </span>
+<div class="app">
 
-  <h1 class="title">Сайт находится на техническом ремонте</h1>
+  <!-- ===== ВЕРХНИЙ БЛОК: NoobGames ===== -->
+  <header class="brand-header">
+    <h1 class="brand-title">NoobGames</h1>
+    <p class="brand-tagline"><strong>НубГеймс</strong> — захватывающие игры без интернета.</p>
+  </header>
 
-  <p class="desc">
-    Мы обновляем <strong>NoobGamesPlatform</strong> и временно приостановили загрузку Floor666.
-    Возвращаемся совсем скоро — спасибо, что ждёте.
-  </p>
+  <!-- ===== FLOOR666 v1.2.1 ===== -->
+  <section class="floor-card" aria-labelledby="floorTitle121">
+    <div class="floor-header">
+      <h2 class="floor-title" id="floorTitle121">Floor666</h2>
+      <span class="floor-version">v1.2.1</span>
+    </div>
+    <p class="floor-tagline">Крупное обновление! <em>Новая графика, контент и оптимизация.</em></p>
 
-  <p class="footnote">
-    Следите за новостями в Telegram-канале студии
-  </p>
-</main>
+    <ul class="floor-features">
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="14" rx="2"/>
+            <path d="M3 15l4-4 3 3 3-4 5 5"/>
+            <circle cx="8" cy="8.5" r="1.2"/>
+          </svg>
+        </span>
+        Реалистичная графика
+      </li>
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 20V8l8-4 8 4v12"/>
+            <path d="M4 20h16"/>
+            <path d="M8 20v-4h2v4M14 20v-4h2v4"/>
+            <path d="M8 11h2M14 11h2M11 8h2"/>
+          </svg>
+        </span>
+        Новый контент
+      </li>
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>
+          </svg>
+        </span>
+        Оптимизация
+      </li>
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/>
+          </svg>
+        </span>
+        Улучшенные анимации
+      </li>
+    </ul>
+
+    <div class="release-block">
+      <button type="button"
+              class="btn-install"
+              id="download121Trigger"
+              aria-haspopup="dialog"
+              aria-label="Установить Floor666 v1.2.1 — открыть требования">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+        Установить
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== FLOOR666 v1.2.0 ===== -->
+  <section class="floor-card" aria-labelledby="floorTitle120">
+    <div class="floor-header">
+      <h2 class="floor-title" id="floorTitle120">Floor666</h2>
+      <span class="floor-version">v1.2.0</span>
+    </div>
+    <p class="floor-tagline">Настоящее будущее игры! <em>Уже доступно.</em></p>
+
+    <ul class="floor-features">
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="14" rx="2"/>
+            <path d="M3 15l4-4 3 3 3-4 5 5"/>
+            <circle cx="8" cy="8.5" r="1.2"/>
+          </svg>
+        </span>
+        Новая продвинутая графика
+      </li>
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 20V8l8-4 8 4v12"/>
+            <path d="M4 20h16"/>
+            <path d="M8 20v-4h2v4M14 20v-4h2v4"/>
+            <path d="M8 11h2M14 11h2M11 8h2"/>
+          </svg>
+        </span>
+        Новый контент — этаж 300
+      </li>
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>
+          </svg>
+        </span>
+        Улучшение поведения игрока и оптимизация монстра
+      </li>
+      <li>
+        <span class="fi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H12v16H5.5A2.5 2.5 0 0 0 3 22.5v-16z"/>
+            <path d="M21 6.5A2.5 2.5 0 0 0 18.5 4H12v16h6.5a2.5 2.5 0 0 1 2.5 2.5v-16z"/>
+          </svg>
+        </span>
+        Туториалы
+      </li>
+    </ul>
+
+    <div class="release-block">
+      <button type="button"
+              class="btn-install"
+              id="download120Trigger"
+              aria-haspopup="dialog"
+              aria-label="Установить Floor666 v1.2.0 — открыть требования">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+        Установить
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== ИСТОРИЯ СТУДИИ ===== -->
+  <section class="history-card" aria-labelledby="historyTitle">
+    <div class="history-header">
+      <span class="history-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 6.5C10.5 5 8.5 4 6 4H3v15h3c2.5 0 4.5 1 6 2.5 1.5-1.5 3.5-2.5 6-2.5h3V4h-3c-2.5 0-4.5 1-6 2.5z"/>
+          <path d="M12 6.5V21.5"/>
+        </svg>
+      </span>
+      <h2 class="history-title" id="historyTitle">История студии</h2>
+    </div>
+
+    <div class="history-body">
+      <p>
+        Игрок под псевдонимом <span class="hl">NoobRoblox</span> (или же его старый <span class="hl">Noob_1</span>) поинтересовался 3D-графикой. Он начал делать лёгкие проекты, и ему это понравилось.
+      </p>
+      <p>
+        Он выбрал редактор — <span class="hl-blue">Godot</span>. В итоге он придумал игру <span class="hl">Floor666</span>, сделал её и выложил.
+      </p>
+      <p>
+        И поставил себе цель — делать игры <span class="hl-blue">без интернета</span>. Он делает игры в одиночку, и ему это нравится.
+      </p>
+      <p>
+        Разработчик раньше делал проекты на <span class="hl-blue">HTML</span>. Такие как <span class="hl">NoobAI</span> и <span class="hl">NoobCode</span>, но они были закрыты.
+      </p>
+      <p>
+        Разработчик начал делать проекты в <span class="hl">феврале 2026 года</span> и по сей день выпускает обновления ПО.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== СОЦСЕТИ СТУДИИ ===== -->
+  <section class="social-card" aria-labelledby="socialTitle">
+    <div class="social-header">
+      <span class="social-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+        </svg>
+      </span>
+      <h2 class="social-title" id="socialTitle">Соцсети студии</h2>
+    </div>
+    <p class="card-desc">Следите за нашими соцсетями чтобы быть в курсе всех новостей!</p>
+
+    <div class="social-actions">
+      <a href="https://t.me/floor666game"
+         class="social-btn"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Перейти в Telegram-канал студии (откроется в новой вкладке)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+        </svg>
+        Telegram
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== РАЗНОЕ ===== -->
+  <section class="misc-card" aria-labelledby="miscTitle">
+    <div class="misc-header">
+      <span class="misc-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="8" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+          <circle cx="16" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <h2 class="misc-title" id="miscTitle">Разное</h2>
+    </div>
+    <p class="card-desc">Дополнительная информация, которая обычно не нужна игрокам.</p>
+
+    <div class="misc-actions">
+      <button type="button"
+              class="misc-btn"
+              id="rightsTrigger"
+              aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5"/>
+          <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+        Правообладателям
+      </button>
+
+      <button type="button"
+              class="misc-btn"
+              id="contactTrigger"
+              aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="M3 7l9 6 9-6"/>
+        </svg>
+        Связаться с владельцем
+      </button>
+
+      <button type="button"
+              class="misc-btn"
+              id="softwareTrigger"
+              aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="14" rx="2"/>
+          <path d="M8 21h8M12 18v3"/>
+          <path d="M7 9l3 2-3 2M12 13h4"/>
+        </svg>
+        Программы для создания ПО
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== НИЖНИЙ БЛОК ===== -->
+  <div class="bottom-note">
+    <span>ПО студии NoobGames не нарушает авторские права или правила стран.</span>
+    <span class="age-badge">12+</span>
+  </div>
+
+</div>
+
+<!-- ===== ОКНО ТРЕБОВАНИЙ: Floor666 v1.2.1 ===== -->
+<div class="alert-overlay" id="requirements121Modal" role="dialog" aria-modal="true" aria-labelledby="req121Title" aria-hidden="true">
+  <div class="alert-box req-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v5"/>
+        <circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <p class="alert-text" id="req121Title" style="text-align: center;">
+      Посмотрите, <strong>соответствует ли минимальным требованиям</strong> ваш компьютер?
+    </p>
+
+    <table class="req-table">
+      <thead>
+        <tr>
+          <th scope="col">Параметр</th>
+          <th scope="col">Минимум</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Операционная система</th>
+          <td>Windows 10 / 11 (64-bit), Linux, macOS</td>
+        </tr>
+        <tr>
+          <th scope="row">Графический API</th>
+          <td>Vulkan 1.0+</td>
+        </tr>
+        <tr>
+          <th scope="row">Видеокарта</th>
+          <td>С поддержкой Vulkan (NVIDIA GTX 1050 / AMD RX 560 / Intel HD 620 и выше)</td>
+        </tr>
+        <tr>
+          <th scope="row">Процессор</th>
+          <td>2 ядра, 2.0 ГГц (x86_64)</td>
+        </tr>
+        <tr>
+          <th scope="row">Оперативная память</th>
+          <td>4 ГБ</td>
+        </tr>
+        <tr>
+          <th scope="row">Свободное место</th>
+          <td>≈ 1 ГБ</td>
+        </tr>
+        <tr>
+          <th scope="row">Движок</th>
+          <td>Godot 4 (рендер Vulkan / Forward+)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="req-note">
+      Если ваш компьютер не соответствует минимальным требованиям, игра может не запуститься или работать некорректно.
+    </p>
+
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
+      <button type="button" class="alert-ok-btn" id="goCaptcha121">ОК</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ОКНО ТРЕБОВАНИЙ: Floor666 v1.2.0 ===== -->
+<div class="alert-overlay" id="requirements120Modal" role="dialog" aria-modal="true" aria-labelledby="req120Title" aria-hidden="true">
+  <div class="alert-box req-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v5"/>
+        <circle cx="12" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <p class="alert-text" id="req120Title" style="text-align: center;">
+      Посмотрите, <strong>соответствует ли минимальным требованиям</strong> ваш компьютер?
+    </p>
+
+    <table class="req-table">
+      <thead>
+        <tr>
+          <th scope="col">Параметр</th>
+          <th scope="col">Минимум</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Операционная система</th>
+          <td>Windows 10 / 11 (64-bit), Linux, macOS</td>
+        </tr>
+        <tr>
+          <th scope="row">Графический API</th>
+          <td>Vulkan 1.0+</td>
+        </tr>
+        <tr>
+          <th scope="row">Видеокарта</th>
+          <td>С поддержкой Vulkan (NVIDIA GTX 1050 / AMD RX 560 / Intel HD 620 и выше)</td>
+        </tr>
+        <tr>
+          <th scope="row">Процессор</th>
+          <td>2 ядра, 2.0 ГГц (x86_64)</td>
+        </tr>
+        <tr>
+          <th scope="row">Оперативная память</th>
+          <td>4 ГБ</td>
+        </tr>
+        <tr>
+          <th scope="row">Свободное место</th>
+          <td>≈ 1 ГБ</td>
+        </tr>
+        <tr>
+          <th scope="row">Движок</th>
+          <td>Godot 4 (рендер Vulkan / Forward+)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="req-note">
+      Если ваш компьютер не соответствует минимальным требованиям, игра может не запуститься или работать некорректно.
+    </p>
+
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
+      <button type="button" class="alert-ok-btn" id="goCaptcha120">ОК</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ОКНО ПРОВЕРКИ: Cloudflare Turnstile ===== -->
+<div class="alert-overlay" id="captchaModal" role="dialog" aria-modal="true" aria-labelledby="captchaTitle" aria-hidden="true">
+  <div class="alert-box captcha-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2l8 4v6c0 5-3.4 9.3-8 10-4.6-.7-8-5-8-10V6l8-4z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </span>
+    <p class="captcha-title" id="captchaTitle">Проверка на робота</p>
+    <p class="captcha-subtitle">Подтвердите, что вы человек. Проверка защищена Cloudflare Turnstile.</p>
+
+    <div class="turnstile-box" id="turnstileBox"></div>
+
+    <p class="captcha-status" id="captchaStatus" role="status" aria-live="polite"></p>
+
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" id="captchaCancel" data-close>Отмена</button>
+      <a class="captcha-verify-btn captcha-download" id="captchaDownload" hidden
+         target="_blank" rel="noopener noreferrer">Скачать</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ОКНО: Правообладателям ===== -->
+<div class="alert-overlay" id="rightsModal" role="dialog" aria-modal="true" aria-labelledby="rightsTitle" aria-hidden="true">
+  <div class="alert-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5"/>
+        <circle cx="12" cy="16" r="0.8" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    <p class="alert-text" id="rightsTitle">
+      Assets such as sounds and media files are used in services distributed with or without attribution. Examples include <strong>FreeSound</strong> and other free services.
+    </p>
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ОКНО: Связаться с владельцем ===== -->
+<div class="alert-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" aria-hidden="true">
+  <div class="alert-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </svg>
+    </span>
+    <p class="alert-text" id="contactTitle">
+      Вы можете связаться с владельцем по этому почтовому адресу
+      <a href="mailto:noobgames108@gmail.com">noobgames108@gmail.com</a>
+    </p>
+    <div class="alert-warning">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+        <path d="M12 9v5"/>
+        <circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+      <p>Просим не присылать не по теме. Предложения, ошибки принимаются.</p>
+    </div>
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ОКНО: Программы для создания ПО ===== -->
+<div class="alert-overlay" id="softwareModal" role="dialog" aria-modal="true" aria-labelledby="softwareTitle" aria-hidden="true">
+  <div class="alert-box">
+    <span class="alert-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="14" rx="2"/>
+        <path d="M8 21h8M12 18v3"/>
+        <path d="M7 9l3 2-3 2M12 13h4"/>
+      </svg>
+    </span>
+    <p class="alert-text" id="softwareTitle">
+      Для Floor666 используется <strong>Godot версии 4.7</strong>.
+    </p>
+    <div class="alert-warning">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+        <path d="M12 9v5"/>
+        <circle cx="12" cy="17.5" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+      <p>В данный момент студия поддерживает только одно ПО.</p>
+    </div>
+    <div class="alert-actions">
+      <button type="button" class="alert-close-btn" data-close>Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       ⚙️ НАСТРОЙКИ
+       Site Key — публичный. Secret Key живёт только в Worker.
+    ============================================================ */
+    const TURNSTILE_SITEKEY = '0x4AAAAAAGcuCxlcYxtvOaEi';
+    const WORKER_URL = 'https://noobgames-download.noobgames108.workers.dev/';
+    const REQUEST_TIMEOUT_MS = 15000;
+
+    /* ---------- Модалки ---------- */
+    let lastTrigger = null;
+    let reqId = 0;
+    let captchaAbort = null;
+
+    function openAlert(overlay, trigger) {
+      if (trigger) lastTrigger = trigger;
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const focusable = overlay.querySelector('button:not([disabled]), a[href]');
+      if (focusable) setTimeout(function () { focusable.focus(); }, 60);
+    }
+
+    function closeAlert(overlay) {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (overlay === captchaModal) {
+        reqId++;
+        if (captchaAbort) { captchaAbort.abort(); captchaAbort = null; }
+      }
+      if (lastTrigger && !lastTrigger.closest('.alert-overlay')) lastTrigger.focus();
+    }
+
+    /* ---------- Требования → проверка ---------- */
+    let pendingDownloadKey = null;
+    let pendingDownloadOverlay = null;
+    let captchaReturnTrigger = null;
+
+    const requirements121Modal = document.getElementById('requirements121Modal');
+    const requirements120Modal = document.getElementById('requirements120Modal');
+    const captchaModal = document.getElementById('captchaModal');
+
+    function bindInstall(btnId, key, modal) {
+      document.getElementById(btnId).addEventListener('click', function () {
+        pendingDownloadKey = key;
+        pendingDownloadOverlay = modal;
+        captchaReturnTrigger = this;
+        openAlert(modal, this);
+      });
+    }
+
+    bindInstall('download121Trigger', '121', requirements121Modal);
+    bindInstall('download120Trigger', '120', requirements120Modal);
+
+    function goToCaptcha() {
+      if (pendingDownloadOverlay) closeAlert(pendingDownloadOverlay);
+      openAlert(captchaModal, captchaReturnTrigger);
+      startTurnstile();
+    }
+
+    document.getElementById('goCaptcha121').addEventListener('click', goToCaptcha);
+    document.getElementById('goCaptcha120').addEventListener('click', goToCaptcha);
+
+    /* ---------- Окна "Разное" ---------- */
+    const rightsModal = document.getElementById('rightsModal');
+    document.getElementById('rightsTrigger').addEventListener('click', function () {
+      openAlert(rightsModal, this);
+    });
+
+    const contactModal = document.getElementById('contactModal');
+    document.getElementById('contactTrigger').addEventListener('click', function () {
+      openAlert(contactModal, this);
+    });
+
+    const softwareModal = document.getElementById('softwareModal');
+    document.getElementById('softwareTrigger').addEventListener('click', function () {
+      openAlert(softwareModal, this);
+    });
+
+    /* ---------- Закрытие и фокус ---------- */
+    document.querySelectorAll('.alert-overlay').forEach(function (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeAlert(overlay);
+      });
+      overlay.querySelectorAll('[data-close]').forEach(function (btn) {
+        btn.addEventListener('click', function () { closeAlert(overlay); });
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const open = document.querySelector('.alert-overlay.open');
+        if (open) closeAlert(open);
+      }
+      if (e.key === 'Tab') {
+        const open = document.querySelector('.alert-overlay.open');
+        if (!open) return;
+        const items = Array.from(open.querySelectorAll('button:not([disabled]), a[href], iframe'))
+          .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      }
+    });
+
+    /* ============================================================
+       TURNSTILE + WORKER
+    ============================================================ */
+    const captchaStatus = document.getElementById('captchaStatus');
+    const captchaDownload = document.getElementById('captchaDownload');
+    const captchaCancel = document.getElementById('captchaCancel');
+
+    let tsWidgetId = null;
+    let tsBusy = false;
+
+    function setStatus(text, cls) {
+      captchaStatus.textContent = text;
+      captchaStatus.className = 'captcha-status' + (cls ? ' ' + cls : '');
+    }
+
+    function isHttpsUrl(value) {
+      try { return new URL(value).protocol === 'https:'; } catch (e) { return false; }
+    }
+
+    function resetTurnstile() {
+      if (window.turnstile && tsWidgetId !== null) {
+        try { window.turnstile.reset(tsWidgetId); } catch (e) {}
+      }
+    }
+
+    function startTurnstile() {
+      tsBusy = false;
+      reqId++;
+      if (captchaAbort) { captchaAbort.abort(); captchaAbort = null; }
+      captchaDownload.hidden = true;
+      captchaDownload.removeAttribute('href');
+      captchaCancel.textContent = 'Отмена';
+      setStatus('Подтвердите, что вы человек.', '');
+      renderWhenReady(0);
+    }
+
+    function renderWhenReady(tries) {
+      if (window.turnstile) {
+        try {
+          if (tsWidgetId === null) {
+            tsWidgetId = window.turnstile.render('#turnstileBox', {
+              sitekey: TURNSTILE_SITEKEY,
+              theme: 'dark',
+              callback: onToken,
+              'error-callback': function () {
+                setStatus('Не удалось пройти проверку. Попробуйте ещё раз.', 'is-error');
+              },
+              'expired-callback': function () {
+                captchaDownload.hidden = true;
+                captchaDownload.removeAttribute('href');
+                setStatus('Время проверки истекло. Пройдите её ещё раз.', 'is-error');
+              }
+            });
+          } else {
+            window.turnstile.reset(tsWidgetId);
+          }
+        } catch (e) {
+          setStatus('Проверка не загрузилась. Обновите страницу или отключите блокировщик.', 'is-error');
+        }
+      } else if (tries < 50) {
+        setTimeout(function () { renderWhenReady(tries + 1); }, 200);
+      } else {
+        setStatus('Проверка не загрузилась. Обновите страницу или отключите блокировщик.', 'is-error');
+      }
+    }
+
+    async function onToken(token) {
+      if (tsBusy) return;
+      tsBusy = true;
+
+      const myId = ++reqId;
+      const version = pendingDownloadKey;
+
+      if (captchaAbort) captchaAbort.abort();
+      captchaAbort = new AbortController();
+      const timer = setTimeout(function () { captchaAbort.abort(); }, REQUEST_TIMEOUT_MS);
+
+      setStatus('Проверка пройдена! Получаем ссылку…', 'is-ok');
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'turnstile', token: token, version: version }),
+          signal: captchaAbort.signal,
+          cache: 'no-store'
+        });
+        const data = await res.json().catch(function () { return {}; });
+
+        if (myId !== reqId) return;
+
+        if (res.ok && typeof data.url === 'string' && isHttpsUrl(data.url)) {
+          captchaDownload.href = data.url;
+          captchaDownload.hidden = false;
+          captchaCancel.textContent = 'Закрыть';
+          setStatus('Готово! Нажмите «Скачать».', 'is-ok');
+          captchaDownload.focus();
+        } else {
+          setStatus('Сервер отклонил проверку. Попробуйте ещё раз.', 'is-error');
+          resetTurnstile();
+        }
+      } catch (err) {
+        if (myId !== reqId) return;
+        if (err && err.name === 'AbortError') {
+          setStatus('Сервер проверки не ответил. Попробуйте ещё раз.', 'is-error');
+        } else {
+          setStatus('Нет связи с сервером проверки. Попробуйте позже.', 'is-error');
+        }
+        resetTurnstile();
+      } finally {
+        clearTimeout(timer);
+        if (myId === reqId) tsBusy = false;
+      }
+    }
+
+    captchaDownload.addEventListener('click', function () {
+      setTimeout(function () { closeAlert(captchaModal); }, 200);
+    });
+  })();
+</script>
 
 </body>
 </html>
