@@ -1596,14 +1596,16 @@
 
     /* ============================================================
        ⚙️ НАСТРОЙКИ
-       ВНИМАНИЕ: сюда ставится ТОЛЬКО Site Key (публичный).
-       Secret Key здесь быть НЕ должен — он живёт только в Worker.
+       Site Key — публичный. Secret Key живёт только в Worker.
     ============================================================ */
     const TURNSTILE_SITEKEY = '0x4AAAAAAGcuCxlcYxtvOaEi';
     const WORKER_URL = 'https://noobgames-download.noobgames108.workers.dev/';
+    const REQUEST_TIMEOUT_MS = 15000;
 
-    /* ---------- Утилиты для открытия/закрытия модалок ---------- */
+    /* ---------- Модалки ---------- */
     let lastTrigger = null;
+    let reqId = 0;
+    let captchaAbort = null;
 
     function openAlert(overlay, trigger) {
       if (trigger) lastTrigger = trigger;
@@ -1618,6 +1620,10 @@
       overlay.classList.remove('open');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (overlay === captchaModal) {
+        reqId++;
+        if (captchaAbort) { captchaAbort.abort(); captchaAbort = null; }
+      }
       if (lastTrigger && !lastTrigger.closest('.alert-overlay')) lastTrigger.focus();
     }
 
@@ -1667,7 +1673,7 @@
       openAlert(softwareModal, this);
     });
 
-    /* ---------- Закрытие модалок ---------- */
+    /* ---------- Закрытие и фокус ---------- */
     document.querySelectorAll('.alert-overlay').forEach(function (overlay) {
       overlay.addEventListener('click', function (e) {
         if (e.target === overlay) closeAlert(overlay);
@@ -1682,7 +1688,6 @@
         const open = document.querySelector('.alert-overlay.open');
         if (open) closeAlert(open);
       }
-      /* Ловушка фокуса: Tab не уходит из открытой модалки */
       if (e.key === 'Tab') {
         const open = document.querySelector('.alert-overlay.open');
         if (!open) return;
@@ -1701,7 +1706,6 @@
 
     /* ============================================================
        TURNSTILE + WORKER
-       Токен проверяется на сервере (Worker), ссылки в коде сайта нет.
     ============================================================ */
     const captchaStatus = document.getElementById('captchaStatus');
     const captchaDownload = document.getElementById('captchaDownload');
@@ -1715,8 +1719,20 @@
       captchaStatus.className = 'captcha-status' + (cls ? ' ' + cls : '');
     }
 
+    function isHttpsUrl(value) {
+      try { return new URL(value).protocol === 'https:'; } catch (e) { return false; }
+    }
+
+    function resetTurnstile() {
+      if (window.turnstile && tsWidgetId !== null) {
+        try { window.turnstile.reset(tsWidgetId); } catch (e) {}
+      }
+    }
+
     function startTurnstile() {
       tsBusy = false;
+      reqId++;
+      if (captchaAbort) { captchaAbort.abort(); captchaAbort = null; }
       captchaDownload.hidden = true;
       captchaDownload.removeAttribute('href');
       captchaCancel.textContent = 'Отмена';
@@ -1726,21 +1742,26 @@
 
     function renderWhenReady(tries) {
       if (window.turnstile) {
-        if (tsWidgetId === null) {
-          tsWidgetId = window.turnstile.render('#turnstileBox', {
-            sitekey: TURNSTILE_SITEKEY,
-            theme: 'dark',
-            callback: onToken,
-            'error-callback': function () {
-              setStatus('Не удалось пройти проверку. Попробуйте ещё раз.', 'is-error');
-            },
-            'expired-callback': function () {
-              captchaDownload.hidden = true;
-              setStatus('Время проверки истекло. Пройдите её ещё раз.', 'is-error');
-            }
-          });
-        } else {
-          window.turnstile.reset(tsWidgetId);
+        try {
+          if (tsWidgetId === null) {
+            tsWidgetId = window.turnstile.render('#turnstileBox', {
+              sitekey: TURNSTILE_SITEKEY,
+              theme: 'dark',
+              callback: onToken,
+              'error-callback': function () {
+                setStatus('Не удалось пройти проверку. Попробуйте ещё раз.', 'is-error');
+              },
+              'expired-callback': function () {
+                captchaDownload.hidden = true;
+                captchaDownload.removeAttribute('href');
+                setStatus('Время проверки истекло. Пройдите её ещё раз.', 'is-error');
+              }
+            });
+          } else {
+            window.turnstile.reset(tsWidgetId);
+          }
+        } catch (e) {
+          setStatus('Проверка не загрузилась. Обновите страницу или отключите блокировщик.', 'is-error');
         }
       } else if (tries < 50) {
         setTimeout(function () { renderWhenReady(tries + 1); }, 200);
@@ -1752,15 +1773,29 @@
     async function onToken(token) {
       if (tsBusy) return;
       tsBusy = true;
+
+      const myId = ++reqId;
+      const version = pendingDownloadKey;
+
+      if (captchaAbort) captchaAbort.abort();
+      captchaAbort = new AbortController();
+      const timer = setTimeout(function () { captchaAbort.abort(); }, REQUEST_TIMEOUT_MS);
+
       setStatus('Проверка пройдена! Получаем ссылку…', 'is-ok');
+
       try {
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'turnstile', token: token, version: pendingDownloadKey })
+          body: JSON.stringify({ action: 'turnstile', token: token, version: version }),
+          signal: captchaAbort.signal,
+          cache: 'no-store'
         });
         const data = await res.json().catch(function () { return {}; });
-        if (res.ok && data.url) {
+
+        if (myId !== reqId) return;
+
+        if (res.ok && typeof data.url === 'string' && isHttpsUrl(data.url)) {
           captchaDownload.href = data.url;
           captchaDownload.hidden = false;
           captchaCancel.textContent = 'Закрыть';
@@ -1768,19 +1803,25 @@
           captchaDownload.focus();
         } else {
           setStatus('Сервер отклонил проверку. Попробуйте ещё раз.', 'is-error');
-          if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId);
+          resetTurnstile();
         }
       } catch (err) {
-        setStatus('Нет связи с сервером проверки. Попробуйте позже.', 'is-error');
-        if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId);
+        if (myId !== reqId) return;
+        if (err && err.name === 'AbortError') {
+          setStatus('Сервер проверки не ответил. Попробуйте ещё раз.', 'is-error');
+        } else {
+          setStatus('Нет связи с сервером проверки. Попробуйте позже.', 'is-error');
+        }
+        resetTurnstile();
+      } finally {
+        clearTimeout(timer);
+        if (myId === reqId) tsBusy = false;
       }
-      tsBusy = false;
     }
 
     captchaDownload.addEventListener('click', function () {
       setTimeout(function () { closeAlert(captchaModal); }, 200);
     });
-
   })();
 </script>
 
