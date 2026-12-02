@@ -1511,8 +1511,7 @@
 
     <div class="alert-actions">
       <button type="button" class="alert-close-btn" id="captchaCancel" data-close>Отмена</button>
-      <a class="captcha-verify-btn captcha-download" id="captchaDownload" hidden
-         target="_blank" rel="noopener noreferrer">Скачать</a>
+      <a class="captcha-verify-btn captcha-download" id="captchaDownload" hidden>Скачать</a>
     </div>
   </div>
 </div>
@@ -1770,7 +1769,7 @@
       }
     }
 
-        async function onToken(token) {
+    async function onToken(token) {
       if (tsBusy) return;
       tsBusy = true;
 
